@@ -1,7 +1,6 @@
 package br.com.sky.chat.websocket;
 
 import br.com.sky.chat.security.JwtService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.lang.NonNull;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
@@ -14,36 +13,41 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Component;
 
 @Component
-@RequiredArgsConstructor
 public class JwtHandshakeChannelInterceptor implements ChannelInterceptor {
 
-    private final JwtService jwtService;
-    private final UserDetailsService userDetailsService;
+	private final JwtService jwtService;
+	private final UserDetailsService userDetailsService;
 
-    @Override
-    public Message<?> preSend(@NonNull Message<?> message, @NonNull MessageChannel channel) {
-        StompHeaderAccessor accessor = StompHeaderAccessor.wrap(message);
+	// Construtor explícito
+	public JwtHandshakeChannelInterceptor(JwtService jwtService, UserDetailsService userDetailsService) {
+		this.jwtService = jwtService;
+		this.userDetailsService = userDetailsService;
+	}
 
-        if (StompCommand.CONNECT.equals(accessor.getCommand())) {
-            String authHeader = accessor.getFirstNativeHeader("Authorization");
+	@Override
+	public Message<?> preSend(@NonNull Message<?> message, @NonNull MessageChannel channel) {
+		StompHeaderAccessor accessor = StompHeaderAccessor.wrap(message);
 
-            if (authHeader != null && authHeader.startsWith("Bearer ")) {
-                String token = authHeader.substring(7);
-                String email = jwtService.extrairEmail(token);
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+		if (StompCommand.CONNECT.equals(accessor.getCommand())) {
+			String authHeader = accessor.getFirstNativeHeader("Authorization");
 
-                if (jwtService.tokenValido(token, userDetails)) {
-                    UsernamePasswordAuthenticationToken authToken =
-                            new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                    accessor.setUser(authToken);
-                } else {
-                    throw new IllegalArgumentException("Token JWT inválido ou expirado");
-                }
-            } else {
-                throw new IllegalArgumentException("Conexão WebSocket sem token de autenticação");
-            }
-        }
+			if (authHeader != null && authHeader.startsWith("Bearer ")) {
+				String token = authHeader.substring(7);
+				String email = jwtService.extrairEmail(token);
+				UserDetails userDetails = userDetailsService.loadUserByUsername(email);
 
-        return message;
-    }
+				if (jwtService.tokenValido(token, userDetails)) {
+					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
+							null, userDetails.getAuthorities());
+					accessor.setUser(authToken);
+				} else {
+					throw new IllegalArgumentException("Token JWT inválido ou expirado");
+				}
+			} else {
+				throw new IllegalArgumentException("Conexão WebSocket sem token de autenticação");
+			}
+		}
+
+		return message;
+	}
 }

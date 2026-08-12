@@ -38,4 +38,44 @@ public class Conversa {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime criadaEm = LocalDateTime.now();
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+
+	public TipoConversa getTipo() {
+		return tipo;
+	}
+
+	public void setTipo(TipoConversa tipo) {
+		this.tipo = tipo;
+	}
+
+	public Set<Usuario> getParticipantes() {
+		return participantes;
+	}
+
+	public void setParticipantes(Set<Usuario> participantes) {
+		this.participantes = participantes;
+	}
+
+	public LocalDateTime getCriadaEm() {
+		return criadaEm;
+	}
+
+	public void setCriadaEm(LocalDateTime criadaEm) {
+		this.criadaEm = criadaEm;
+	}
 }

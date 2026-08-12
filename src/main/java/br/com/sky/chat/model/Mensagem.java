@@ -34,4 +34,52 @@ public class Mensagem {
 
     @Column(nullable = false)
     private boolean lida = false;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Conversa getConversa() {
+		return conversa;
+	}
+
+	public void setConversa(Conversa conversa) {
+		this.conversa = conversa;
+	}
+
+	public Usuario getRemetente() {
+		return remetente;
+	}
+
+	public void setRemetente(Usuario remetente) {
+		this.remetente = remetente;
+	}
+
+	public String getConteudo() {
+		return conteudo;
+	}
+
+	public void setConteudo(String conteudo) {
+		this.conteudo = conteudo;
+	}
+
+	public LocalDateTime getEnviadaEm() {
+		return enviadaEm;
+	}
+
+	public void setEnviadaEm(LocalDateTime enviadaEm) {
+		this.enviadaEm = enviadaEm;
+	}
+
+	public boolean isLida() {
+		return lida;
+	}
+
+	public void setLida(boolean lida) {
+		this.lida = lida;
+	}
 }

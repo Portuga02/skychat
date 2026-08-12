@@ -6,7 +6,6 @@ import br.com.sky.chat.model.Usuario;
 import br.com.sky.chat.service.ConversaService;
 import br.com.sky.chat.service.UsuarioAutenticadoService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,11 +13,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/conversas")
-@RequiredArgsConstructor
 public class ConversaController {
 
     private final ConversaService conversaService;
     private final UsuarioAutenticadoService usuarioAutenticadoService;
+
+    // Construtor explícito
+    public ConversaController(ConversaService conversaService, UsuarioAutenticadoService usuarioAutenticadoService) {
+        this.conversaService = conversaService;
+        this.usuarioAutenticadoService = usuarioAutenticadoService;
+    }
 
     @GetMapping
     public List<ConversaResponse> listar(Authentication authentication) {

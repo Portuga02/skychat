@@ -7,7 +7,6 @@ import br.com.sky.chat.model.StatusLua;
 import br.com.sky.chat.model.Usuario;
 import br.com.sky.chat.repository.UsuarioRepository;
 import br.com.sky.chat.security.JwtService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -16,13 +15,23 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class AuthService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+
+    // Construtor explícito (substitui o Lombok)
+    public AuthService(UsuarioRepository usuarioRepository, 
+                       PasswordEncoder passwordEncoder, 
+                       JwtService jwtService, 
+                       AuthenticationManager authenticationManager) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+        this.authenticationManager = authenticationManager;
+    }
 
     public AuthResponse registrar(RegisterRequest request) {
         if (usuarioRepository.existsByEmail(request.email())) {

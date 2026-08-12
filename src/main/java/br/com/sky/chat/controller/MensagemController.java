@@ -4,7 +4,6 @@ import br.com.sky.chat.dto.MensagemResponse;
 import br.com.sky.chat.model.Usuario;
 import br.com.sky.chat.service.MensagemService;
 import br.com.sky.chat.service.UsuarioAutenticadoService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,11 +11,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/conversas/{conversaId}/mensagens")
-@RequiredArgsConstructor
 public class MensagemController {
 
     private final MensagemService mensagemService;
     private final UsuarioAutenticadoService usuarioAutenticadoService;
+
+    // Construtor explícito
+    public MensagemController(MensagemService mensagemService, UsuarioAutenticadoService usuarioAutenticadoService) {
+        this.mensagemService = mensagemService;
+        this.usuarioAutenticadoService = usuarioAutenticadoService;
+    }
 
     @GetMapping
     public List<MensagemResponse> historico(

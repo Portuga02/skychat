@@ -7,7 +7,6 @@ import br.com.sky.chat.model.TipoConversa;
 import br.com.sky.chat.model.Usuario;
 import br.com.sky.chat.repository.ConversaRepository;
 import br.com.sky.chat.repository.UsuarioRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
@@ -16,11 +15,16 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class ConversaService {
 
     private final ConversaRepository conversaRepository;
     private final UsuarioRepository usuarioRepository;
+
+    // Construtor explícito
+    public ConversaService(ConversaRepository conversaRepository, UsuarioRepository usuarioRepository) {
+        this.conversaRepository = conversaRepository;
+        this.usuarioRepository = usuarioRepository;
+    }
 
     public List<ConversaResponse> listarMinhasConversas(Usuario usuarioLogado) {
         return conversaRepository.findByParticipanteId(usuarioLogado.getId())
@@ -32,7 +36,6 @@ public class ConversaService {
     public ConversaResponse criar(Usuario usuarioLogado, NovaConversaRequest request) {
         boolean ehGrupo = request.participantesIds().size() > 1;
 
-        // Conversa privada: se já existe uma entre os dois, reaproveita em vez de duplicar
         if (!ehGrupo) {
             Long outroId = request.participantesIds().get(0);
             List<Conversa> existentes = conversaRepository.findConversaPrivadaEntre(usuarioLogado.getId(), outroId);
