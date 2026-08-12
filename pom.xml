@@ -17,7 +17,6 @@
 	
 	<properties>
 		<java.version>21</java.version>
-		<lombok.version>1.18.42</lombok.version>
 	</properties>
 	
 	<dependencies>
@@ -81,7 +80,6 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>${lombok.version}</version>
 			<optional>true</optional>
 		</dependency>
 
@@ -105,23 +103,6 @@
 							<artifactId>lombok</artifactId>
 						</exclude>
 					</excludes>
-				</configuration>
-			</plugin>
-
-			<!-- Declarado explicitamente para garantir que o Lombok rode como
-			     annotation processor durante o "mvn compile", mesmo em ambientes
-			     (Eclipse/Windows) onde isso às vezes não é detectado automaticamente. -->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<annotationProcessorPaths>
-						<path>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-							<version>${lombok.version}</version>
-						</path>
-					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
 		</plugins>
