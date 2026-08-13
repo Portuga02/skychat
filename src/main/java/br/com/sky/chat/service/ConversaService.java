@@ -20,7 +20,6 @@ public class ConversaService {
     private final ConversaRepository conversaRepository;
     private final UsuarioRepository usuarioRepository;
 
-    // Construtor explícito
     public ConversaService(ConversaRepository conversaRepository, UsuarioRepository usuarioRepository) {
         this.conversaRepository = conversaRepository;
         this.usuarioRepository = usuarioRepository;

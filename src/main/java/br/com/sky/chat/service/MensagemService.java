@@ -8,6 +8,7 @@ import br.com.sky.chat.model.Usuario;
 import br.com.sky.chat.repository.MensagemRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.messaging.simp.SimpMessagingTemplate; // 1. IMPORTANTE
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,11 +19,15 @@ public class MensagemService {
 
     private final MensagemRepository mensagemRepository;
     private final ConversaService conversaService;
+    private final SimpMessagingTemplate messagingTemplate; // 2. INJETADO AQUI
 
-    // Construtor explícito
-    public MensagemService(MensagemRepository mensagemRepository, ConversaService conversaService) {
+    // Construtor atualizado
+    public MensagemService(MensagemRepository mensagemRepository, 
+                           ConversaService conversaService,
+                           SimpMessagingTemplate messagingTemplate) {
         this.mensagemRepository = mensagemRepository;
         this.conversaService = conversaService;
+        this.messagingTemplate = messagingTemplate;
     }
 
     public MensagemResponse enviar(Usuario remetente, MensagemRequest request) {
@@ -34,7 +39,13 @@ public class MensagemService {
         mensagem.setConteudo(request.conteudo());
 
         mensagem = mensagemRepository.save(mensagem);
-        return MensagemResponse.from(mensagem);
+        
+        MensagemResponse response = MensagemResponse.from(mensagem);
+
+        // 3. A MÁGICA DO WEBSOCKET: Transmite a mensagem em tempo real para a sala!
+        messagingTemplate.convertAndSend("/topic/conversas /" + conversa.getId(), response);
+
+        return response;
     }
 
     public List<MensagemResponse> historico(Usuario usuarioLogado, Long conversaId, int pagina, int tamanho) {
