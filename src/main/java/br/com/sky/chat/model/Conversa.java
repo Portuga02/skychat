@@ -1,5 +1,5 @@
 package br.com.sky.chat.model;
-
+import java.util.List;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
-
+import java.util.List;
 @Entity
 @Table(name = "tb_conversas")
 @Data
@@ -38,7 +38,8 @@ public class Conversa {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime criadaEm = LocalDateTime.now();
-
+    @OneToMany(mappedBy = "conversa")
+    private List<br.com.sky.chat.model.Mensagem> mensagens;
 	public Long getId() {
 		return id;
 	}
@@ -77,5 +78,12 @@ public class Conversa {
 
 	public void setCriadaEm(LocalDateTime criadaEm) {
 		this.criadaEm = criadaEm;
+	}
+	public List<br.com.sky.chat.model.Mensagem> getMensagens() {
+		return mensagens;
+	}
+
+	public void setMensagens(List<br.com.sky.chat.model.Mensagem> mensagens) {
+		this.mensagens = mensagens;
 	}
 }

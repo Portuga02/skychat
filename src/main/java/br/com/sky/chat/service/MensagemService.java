@@ -42,8 +42,8 @@ public class MensagemService {
         
         MensagemResponse response = MensagemResponse.from(mensagem);
 
-        // 3. A MÁGICA DO WEBSOCKET: Transmite a mensagem em tempo real para a sala!
-        messagingTemplate.convertAndSend("/topic/conversas /" + conversa.getId(), response);
+        // CORREÇÃO 1: Espaço em branco removido da URL do WebSocket!
+        messagingTemplate.convertAndSend("/topic/conversas/" + conversa.getId(), response);
 
         return response;
     }
@@ -54,8 +54,15 @@ public class MensagemService {
         Page<Mensagem> page = mensagemRepository.findByConversaIdOrderByEnviadaEmDesc(
                 conversaId, PageRequest.of(pagina, tamanho));
 
-        return page.getContent().stream()
+        // Transforma a página em uma lista mutável
+        List<MensagemResponse> mensagens = page.getContent().stream()
                 .map(MensagemResponse::from)
                 .collect(Collectors.toList());
+
+        // CORREÇÃO 2: Inverte a lista para que a mensagem mais antiga fique no topo 
+        // e a mais nova fique na base do chat (Ordem cronológica)
+        java.util.Collections.reverse(mensagens);
+
+        return mensagens;
     }
 }
